@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matt's Game Portal</title>
+    <!-- 引入 Tailwind CSS 用於快速排版 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Lucide Icons 用於圖示 -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* 使用 Noto Sans TC 字體 */
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap');
+        
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            /* 深色漸層背景 */
+            background: linear-gradient(135deg, #1a1c2c 0%, #4a192c 100%);
+            min-height: 100vh;
+        }
+        
+        /* 卡片懸浮動畫效果 */
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+        }
+
+        /* 簡單的淡入動畫 */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+
+        /* 音樂按鈕動畫 */
+        .music-btn-pulse {
+            animation: pulse-glow 2s infinite;
+        }
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 0 0 rgba(234, 179, 8, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(234, 179, 8, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(234, 179, 8, 0); }
+        }
+    </style>
+</head>
+<body class="text-white flex flex-col min-h-screen">
+
+    <!-- 標題區域 -->
+    <header class="p-8 text-center animate-fade-in">
+        <h1 class="text-4xl md:text-6xl font-bold mb-4 text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 via-pink-500 to-purple-500">
+            Matt's Game Portal
+        </h1>
+        <p class="text-gray-300 text-lg">選擇下方卡片開始冒險</p>
+    </header>
+
+    <!-- 主要內容區：遊戲列表 -->
+    <main class="flex-grow container mx-auto px-4 py-8 flex items-center justify-center">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 w-full max-w-6xl">
+
+            <!-- 遊戲 1: Dobble -->
+            <a href="https://mattsue.my.canva.site/dobble/" target="_blank" class="block group animate-fade-in" style="animation-delay: 0.1s;">
+                <div class="bg-gray-800/80 backdrop-blur-sm rounded-2xl p-8 h-full border border-gray-700 card-hover group-hover:border-yellow-500 relative overflow-hidden">
+                    <!-- 背景裝飾光暈 -->
+                    <div class="absolute top-0 right-0 -mt-8 -mr-8 w-32 h-32 bg-yellow-500 rounded-full opacity-10 blur-2xl group-hover:opacity-20 transition duration-500"></div>
+                    
+                    <div class="flex items-center justify-center w-20 h-20 bg-yellow-500/20 rounded-2xl mb-6 text-yellow-400 shadow-inner">
+                        <i data-lucide="shapes" class="w-10 h-10"></i>
+                    </div>
+                    
+                    <h2 class="text-3xl font-bold mb-3 group-hover:text-yellow-400 transition">Dobble 多寶牌</h2>
+                    <p class="text-gray-400 mb-6 leading-relaxed">考驗眼明手快的圖形配對遊戲，找出相同的符號！</p>
+                    
+                    <div class="flex items-center text-yellow-400 font-bold tracking-wide">
+                        START GAME <i data-lucide="play-circle" class="w-5 h-5 ml-2 transition-transform group-hover:scale-110"></i>
+                    </div>
+                </div>
+            </a>
+
+            <!-- 遊戲 2: Light Game -->
+            <a href="https://mattsue1003.github.io/lightgame/" target="_blank" class="block group animate-fade-in" style="animation-delay: 0.2s;">
+                <div class="bg-gray-800/80 backdrop-blur-sm rounded-2xl p-8 h-full border border-gray-700 card-hover group-hover:border-cyan-500 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 -mt-8 -mr-8 w-32 h-32 bg-cyan-500 rounded-full opacity-10 blur-2xl group-hover:opacity-20 transition duration-500"></div>
+                    
+                    <div class="flex items-center justify-center w-20 h-20 bg-cyan-500/20 rounded-2xl mb-6 text-cyan-400 shadow-inner">
+                        <i data-lucide="zap" class="w-10 h-10"></i>
+                    </div>
+                    
+                    <h2 class="text-3xl font-bold mb-3 group-hover:text-cyan-400 transition">Light Game</h2>
+                    <p class="text-gray-400 mb-6 leading-relaxed">與光影互動的趣味挑戰，探索光線的奧秘。</p>
+                    
+                    <div class="flex items-center text-cyan-400 font-bold tracking-wide">
+                        START GAME <i data-lucide="play-circle" class="w-5 h-5 ml-2 transition-transform group-hover:scale-110"></i>
+                    </div>
+                </div>
+            </a>
+
+            <!-- 遊戲 3: Arrow -->
+            <a href="https://mattsue1003.github.io/arrow/" target="_blank" class="block group animate-fade-in" style="animation-delay: 0.3s;">
+                <div class="bg-gray-800/80 backdrop-blur-sm rounded-2xl p-8 h-full border border-gray-700 card-hover group-hover:border-green-500 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 -mt-8 -mr-8 w-32 h-32 bg-green-500 rounded-full opacity-10 blur-2xl group-hover:opacity-20 transition duration-500"></div>
+                    
+                    <div class="flex items-center justify-center w-20 h-20 bg-green-500/20 rounded-2xl mb-6 text-green-400 shadow-inner">
+                        <i data-lucide="move" class="w-10 h-10"></i>
+                    </div>
+                    
+                    <h2 class="text-3xl font-bold mb-3 group-hover:text-green-400 transition">Arrow Game</h2>
+                    <p class="text-gray-400 mb-6 leading-relaxed">跟隨箭頭指引的方向，考驗你的反應速度。</p>
+                    
+                    <div class="flex items-center text-green-400 font-bold tracking-wide">
+                        START GAME <i data-lucide="play-circle" class="w-5 h-5 ml-2 transition-transform group-hover:scale-110"></i>
+                    </div>
+                </div>
+            </a>
+
+        </div>
+    </main>
+
+    <!-- 頁尾 -->
+    <footer class="p-8 text-center text-gray-500 text-sm animate-fade-in" style="animation-delay: 0.4s;">
+        <p>&copy; 2024 Matt's Game Collection. All rights reserved.</p>
+    </footer>
+
+    <!-- 音樂控制按鈕 -->
+    <button id="musicToggle" class="fixed bottom-6 right-6 bg-yellow-500 hover:bg-yellow-400 text-gray-900 rounded-full p-4 shadow-lg transition-all duration-300 z-50 flex items-center gap-2 group">
+        <div id="musicIcon">
+            <i data-lucide="music" class="w-6 h-6"></i>
+        </div>
+        <span id="musicText" class="font-bold hidden group-hover:block transition-all">播放音樂</span>
+    </button>
+
+    <!-- 隱藏的 YouTube 播放器容器 -->
+    <div id="player" class="hidden"></div>
+
+    <script>
+        // 初始化 Lucide 圖示
+        lucide.createIcons();
+
+        // YouTube IFrame API 代碼
+        var tag = document.createElement('script');
+        tag.src = "https://www.youtube.com/iframe_api";
+        var firstScriptTag = document.getElementsByTagName('script')[0];
+        firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+        var player;
+        var isPlaying = false;
+        var musicBtn = document.getElementById('musicToggle');
+        var musicText = document.getElementById('musicText');
+        var musicIcon = document.getElementById('musicIcon');
+
+        function onYouTubeIframeAPIReady() {
+            player = new YT.Player('player', {
+                height: '0',
+                width: '0',
+                videoId: 'mfWp3c-MpVU', // 哆啦A夢主題曲
+                playerVars: {
+                    'playsinline': 1,
+                    'controls': 0,
+                    'loop': 1,       // 循環播放
+                    'playlist': 'mfWp3c-MpVU' // 循環播放需要播放列表ID與影片ID相同
+                },
+                events: {
+                    'onReady': onPlayerReady
+                }
+            });
+        }
+
+        function onPlayerReady(event) {
+            // 播放器準備好後，啟用按鈕功能
+            musicBtn.addEventListener('click', toggleMusic);
+        }
+
+        function toggleMusic() {
+            if (!player) return;
+
+            if (isPlaying) {
+                player.pauseVideo();
+                musicText.innerText = "播放音樂";
+                musicIcon.innerHTML = '<i data-lucide="music" class="w-6 h-6"></i>';
+                musicBtn.classList.remove('music-btn-pulse', 'bg-red-500', 'hover:bg-red-400', 'text-white');
+                musicBtn.classList.add('bg-yellow-500', 'hover:bg-yellow-400', 'text-gray-900');
+            } else {
+                player.playVideo();
+                musicText.innerText = "暫停音樂";
+                musicIcon.innerHTML = '<i data-lucide="pause" class="w-6 h-6"></i>';
+                // 播放時改變按鈕樣式
+                musicBtn.classList.remove('bg-yellow-500', 'hover:bg-yellow-400', 'text-gray-900');
+                musicBtn.classList.add('music-btn-pulse', 'bg-red-500', 'hover:bg-red-400', 'text-white');
+            }
+            
+            isPlaying = !isPlaying;
+            lucide.createIcons(); // 重新渲染圖示
+        }
+    </script>
+</body>
+</html>
